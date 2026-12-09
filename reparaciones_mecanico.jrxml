@@ -1,0 +1,223 @@
+<!-- Created with Jaspersoft Studio version 7.0.3.final using JasperReports Library version 7.0.3-41034ca841d452f3305ba55b9042260aaa1ab5dd  -->
+<jasperReport name="Blank_A4" language="java" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="7d103751-946d-4271-9715-ee7850a02393">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="tallerAdapter"/>
+	<style name="PagadoRojo">
+		<conditionalStyle forecolor="#FF0000">
+			<conditionExpression><![CDATA[$F{pagada} == false]]></conditionExpression>
+		</conditionalStyle>
+	</style>
+	<parameter name="fechaInicio" class="java.sql.Date">
+		<defaultValueExpression><![CDATA[java.sql.Date.valueOf("2026-03-01")]]></defaultValueExpression>
+	</parameter>
+	<parameter name="fechaFin" class="java.sql.Date">
+		<defaultValueExpression><![CDATA[java.sql.Date.valueOf("2026-03-30")]]></defaultValueExpression>
+	</parameter>
+	<query language="SQL"><![CDATA[select mecanicos.id, nombre, especialidad,fecha,matricula,marca,tipo,horas,importe,pagada
+from  mecanicos join reparaciones on mecanicos.id=reparaciones.id_mecanico
+WHERE fecha BETWEEN $P{fechaInicio} AND $P{fechaFin}
+order by id,fecha]]></query>
+	<field name="id" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="id"/>
+		<property name="com.jaspersoft.studio.field.label" value="id"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="mecanicos"/>
+	</field>
+	<field name="nombre" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nombre"/>
+		<property name="com.jaspersoft.studio.field.label" value="nombre"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="mecanicos"/>
+	</field>
+	<field name="especialidad" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="especialidad"/>
+		<property name="com.jaspersoft.studio.field.label" value="especialidad"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="mecanicos"/>
+	</field>
+	<field name="fecha" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="fecha"/>
+		<property name="com.jaspersoft.studio.field.label" value="fecha"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="reparaciones"/>
+	</field>
+	<field name="matricula" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="matricula"/>
+		<property name="com.jaspersoft.studio.field.label" value="matricula"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="reparaciones"/>
+	</field>
+	<field name="marca" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="marca"/>
+		<property name="com.jaspersoft.studio.field.label" value="marca"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="reparaciones"/>
+	</field>
+	<field name="tipo" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="tipo"/>
+		<property name="com.jaspersoft.studio.field.label" value="tipo"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="reparaciones"/>
+	</field>
+	<field name="horas" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="horas"/>
+		<property name="com.jaspersoft.studio.field.label" value="horas"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="reparaciones"/>
+	</field>
+	<field name="importe" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="importe"/>
+		<property name="com.jaspersoft.studio.field.label" value="importe"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="reparaciones"/>
+	</field>
+	<field name="pagada" class="java.lang.Boolean">
+		<property name="com.jaspersoft.studio.field.name" value="pagada"/>
+		<property name="com.jaspersoft.studio.field.label" value="pagada"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="reparaciones"/>
+	</field>
+	<variable name="id1" resetType="Group" calculation="Count" resetGroup="numeroMecanico" class="java.lang.Integer">
+		<expression><![CDATA[$F{id}]]></expression>
+	</variable>
+	<variable name="id2" resetType="Group" calculation="Count" resetGroup="numeroMecanico" class="java.lang.Integer">
+		<expression><![CDATA[$F{id}]]></expression>
+	</variable>
+	<variable name="marca1" resetType="Group" calculation="DistinctCount" resetGroup="numeroMecanico" class="java.lang.Integer">
+		<expression><![CDATA[$F{marca}]]></expression>
+	</variable>
+	<variable name="horas1" resetType="Group" calculation="Average" resetGroup="numeroMecanico" class="java.math.BigDecimal">
+		<expression><![CDATA[$F{horas}]]></expression>
+	</variable>
+	<variable name="importe1" resetType="Group" calculation="Sum" resetGroup="numeroMecanico" class="java.math.BigDecimal">
+		<expression><![CDATA[$F{importe}]]></expression>
+	</variable>
+	<group name="numeroMecanico">
+		<expression><![CDATA[$F{id}]]></expression>
+		<groupHeader>
+			<band height="28">
+				<element kind="textField" uuid="a0b93f99-c80b-468e-98d5-f2110dc5a1cf" x="60" y="1" width="40" height="20">
+					<expression><![CDATA[$F{id}]]></expression>
+				</element>
+				<element kind="staticText" uuid="9b869d9d-33cb-4742-a404-84f9a4c0c0b1" x="-10" y="0" width="70" height="20">
+					<text><![CDATA[Nº mecanico:]]></text>
+				</element>
+				<element kind="textField" uuid="b1ec0266-dc41-4699-bb40-24b0a29e6676" x="150" y="0" width="220" height="20">
+					<expression><![CDATA[$F{nombre} + " " + "("+$F{especialidad}+")"]]></expression>
+				</element>
+				<element kind="staticText" uuid="a3221a40-5269-4190-8798-ba27fec2af1e" x="100" y="0" width="50" height="22">
+					<text><![CDATA[Nombre:]]></text>
+				</element>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band height="77">
+				<element kind="textField" uuid="eb24a0eb-b520-4ef3-85c0-b0e06e17af80" x="-11" y="30" width="80" height="20">
+					<expression><![CDATA[$V{id2}]]></expression>
+				</element>
+				<element kind="staticText" uuid="8117204a-747c-464b-ab30-7fb4d23f4451" x="-11" y="10" width="80" height="20">
+					<text><![CDATA[Nº reparaciones]]></text>
+				</element>
+				<element kind="staticText" uuid="9acbe327-8d3f-48db-b0a6-89e9d674a176" x="69" y="10" width="60" height="20">
+					<text><![CDATA[Nº marcas]]></text>
+				</element>
+				<element kind="textField" uuid="812f3ce3-9096-4f7d-a088-0ecb8251ee58" x="69" y="30" width="60" height="20">
+					<expression><![CDATA[$V{marca1}]]></expression>
+				</element>
+				<element kind="textField" uuid="d661bed4-dbf4-4e75-a696-a6a043e51a96" x="129" y="30" width="60" height="20" pattern="#,#0.0">
+					<expression><![CDATA[$V{horas1}]]></expression>
+				</element>
+				<element kind="staticText" uuid="6d3ed3b5-b881-493b-8d50-f0791a2d5414" x="129" y="10" width="60" height="20">
+					<text><![CDATA[Media horas]]></text>
+				</element>
+				<element kind="staticText" uuid="5ce9972c-5ad4-4dff-8712-f5345ea80635" x="189" y="10" width="70" height="20">
+					<text><![CDATA[Total facturado]]></text>
+				</element>
+				<element kind="textField" uuid="cd1a9d31-90c1-4159-97e4-e16d0c0fbc2c" x="189" y="27" width="70" height="22">
+					<expression><![CDATA[$V{importe1}]]></expression>
+				</element>
+				<element kind="line" uuid="cff02177-6e94-424e-9227-d06ea65dc3b4" x="-10" y="60" width="569" height="1"/>
+			</band>
+		</groupFooter>
+	</group>
+	<background splitType="Stretch"/>
+	<title height="79" splitType="Stretch">
+		<element kind="staticText" uuid="37943e88-f234-4ece-a613-37c51ee30050" x="-20" y="23" width="594" height="46" fontSize="24.0" hTextAlign="Center">
+			<text><![CDATA[Taller Laboral – Reparaciones por mecánico]]></text>
+		</element>
+	</title>
+	<pageHeader height="35" splitType="Stretch">
+		<element kind="textField" uuid="b625fd58-0175-4b5a-a6d0-bac147fdc9b1" x="10" y="10" width="60" height="16" pattern="dd/MM/yyyy" linkType="None" linkTarget="Self" hTextAlign="Center">
+			<expression><![CDATA[$P{fechaInicio}]]></expression>
+		</element>
+		<element kind="textField" uuid="17e0fb34-9f43-47ba-ba36-97b1438fffc6" x="80" y="10" width="60" height="16" pattern="dd/MM/yyyy" hTextAlign="Center">
+			<expression><![CDATA[$P{fechaFin}]]></expression>
+		</element>
+		<element kind="staticText" uuid="71741f43-1942-49aa-8ef6-4ef01321dc32" x="-10" y="10" width="20" height="16" hTextAlign="Right">
+			<text><![CDATA[Del]]></text>
+		</element>
+		<element kind="staticText" uuid="ebfa6853-42c2-4ac8-a4b4-4dc80f72b749" x="70" y="10" width="10" height="16" hTextAlign="Center">
+			<text><![CDATA[al]]></text>
+		</element>
+	</pageHeader>
+	<columnHeader height="37" splitType="Stretch">
+		<element kind="staticText" uuid="fbe9257e-a6a5-4126-a306-81bc7398fae3" x="50" y="0" width="20" height="20">
+			<text><![CDATA[Nº]]></text>
+		</element>
+		<element kind="staticText" uuid="4f5ede5e-a70c-44e6-81c3-607c7b17afed" x="70" y="0" width="60" height="20">
+			<text><![CDATA[fecha]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="94ad5175-3819-46f6-9704-35df938f6493"/>
+		</element>
+		<element kind="staticText" uuid="35b05fb8-aae8-46be-90eb-14e7123b405a" x="130" y="0" width="70" height="20">
+			<text><![CDATA[matricula]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="5b7edf49-73b8-4c9d-8c97-72e824ca5ea0"/>
+		</element>
+		<element kind="staticText" uuid="fb8b7bf9-2cef-47f3-a216-0aef3cfd18ca" x="200" y="0" width="80" height="20">
+			<text><![CDATA[marca]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="2144778a-7b3a-4462-85b8-76eb6866f59d"/>
+		</element>
+		<element kind="staticText" uuid="f8b739fb-fd53-41ba-886f-205fa9ec88d8" x="280" y="0" width="100" height="20">
+			<text><![CDATA[tipo]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="2d7314b2-401a-4c24-9c5f-6835de7f33e0"/>
+		</element>
+		<element kind="staticText" uuid="a85bc80d-5f8a-47a0-8488-3bc559daa6ba" x="380" y="0" width="50" height="20">
+			<text><![CDATA[horas]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="5afd7a49-a81f-4142-99f7-f3995daaf20f"/>
+		</element>
+		<element kind="staticText" uuid="36cd371f-948b-4d4a-8d6d-2c8c912f6681" x="430" y="0" width="70" height="20">
+			<text><![CDATA[importe]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="6e2d017a-e4d1-452c-be0b-65885e728807"/>
+		</element>
+	</columnHeader>
+	<detail>
+		<band height="24" splitType="Stretch">
+			<element kind="textField" uuid="5596160e-ebd4-483c-8fb4-802ef0ae9e2a" x="49" y="0" width="20" height="14" style="PagadoRojo">
+				<expression><![CDATA[$V{id1}]]></expression>
+			</element>
+			<element kind="textField" uuid="ea71a33f-d0ca-4e17-bd62-74a00c309508" x="70" y="0" width="70" height="14" pattern="dd/MM/yyyy" style="PagadoRojo">
+				<expression><![CDATA[$F{fecha}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="94ad5175-3819-46f6-9704-35df938f6493"/>
+			</element>
+			<element kind="textField" uuid="42d12b45-4dab-44ac-bab4-0184a266bf40" x="140" y="0" width="70" height="14" style="PagadoRojo">
+				<expression><![CDATA[$F{matricula}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="5b7edf49-73b8-4c9d-8c97-72e824ca5ea0"/>
+			</element>
+			<element kind="textField" uuid="92d4e842-296c-4c5e-92a9-978b0d344610" x="210" y="0" width="70" height="14" style="PagadoRojo">
+				<expression><![CDATA[$F{marca}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="2144778a-7b3a-4462-85b8-76eb6866f59d"/>
+			</element>
+			<element kind="textField" uuid="15a47673-f6e2-4abf-956e-aa5f872b3338" x="280" y="0" width="100" height="14" style="PagadoRojo">
+				<expression><![CDATA[$F{tipo}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="2d7314b2-401a-4c24-9c5f-6835de7f33e0"/>
+			</element>
+			<element kind="textField" uuid="52666dfe-dc50-44e6-b4a0-7c7046afa897" x="380" y="0" width="50" height="14" style="PagadoRojo">
+				<expression><![CDATA[$F{horas}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="5afd7a49-a81f-4142-99f7-f3995daaf20f"/>
+			</element>
+			<element kind="textField" uuid="06cdf64e-e178-4a6c-aae7-7fdd4bf1d67a" x="430" y="0" width="70" height="14" pattern="#,##0.00 €" style="PagadoRojo">
+				<expression><![CDATA[$F{importe}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="6e2d017a-e4d1-452c-be0b-65885e728807"/>
+			</element>
+		</band>
+	</detail>
+	<columnFooter height="45" splitType="Stretch"/>
+	<pageFooter height="53" splitType="Stretch">
+		<element kind="textField" uuid="77036652-0927-4d8a-b611-1f0e60a794c5" x="360" y="10" width="100" height="30" hTextAlign="Right">
+			<expression><![CDATA["Página " + $V{PAGE_NUMBER}]]></expression>
+		</element>
+		<element kind="textField" uuid="f751abde-6455-41ed-bedb-555d91b9df37" x="460" y="10" width="100" height="30" evaluationTime="Report" hTextAlign="Left">
+			<expression><![CDATA[" de " + $V{PAGE_NUMBER}]]></expression>
+		</element>
+	</pageFooter>
+	<summary height="42" splitType="Stretch"/>
+</jasperReport>
